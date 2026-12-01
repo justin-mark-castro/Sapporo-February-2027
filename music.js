@@ -1,10 +1,8 @@
-/* Sapporo 2027 — background music: starts on first tap, fades at each loop, mute toggle */
+/* Sapporo 2027 — background music: never autoplays; starts only when the visitor taps the sound icon. Fades at each loop. */
 (function () {
   "use strict";
   var VOL = 0.35, FADE_IN = 1.5, FADE_OUT = 2;
-  var KEY = "sapporoBgmMuted";
-  var muted = true; // off by default; the visitor opts in with the button
-  try { muted = localStorage.getItem(KEY) !== "0"; } catch (e) {}
+  var muted = true; // always off on load; the visitor opts in with the sound icon every visit
 
   var audio = new Audio("assets/bgm.mp3");
   audio.preload = "auto";
@@ -75,24 +73,8 @@
     if (!muted) play();
   });
 
-  function firstGesture(e) {
-    if (e.target === btn || btn.contains(e.target)) return;
-    removeGestureListeners();
-    if (!muted && !started) play();
-  }
-  function removeGestureListeners() {
-    ["pointerdown", "touchend", "keydown"].forEach(function (ev) {
-      document.removeEventListener(ev, firstGesture, true);
-    });
-  }
-  ["pointerdown", "touchend", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, firstGesture, true);
-  });
-
   btn.addEventListener("click", function () {
-    removeGestureListeners();
     muted = !muted;
-    try { localStorage.setItem(KEY, muted ? "1" : "0"); } catch (e) {}
     paint();
     if (muted) stop(); else play();
   });
@@ -104,8 +86,4 @@
   });
 
   paint();
-  if (!muted) {
-    // works only if the browser permits autoplay; otherwise first tap starts it
-    play();
-  }
 })();
