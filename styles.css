@@ -777,3 +777,17 @@ html{font-size:14px}
   .hero-inner{padding-bottom:200px}
   .hero-sun{top:92px}
 }
+
+/* live cameras */
+.cam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cam-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.cam-view{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#16294a center/cover no-repeat;color:#fff}
+.cam-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cam-live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;background:var(--beni);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
+.cam-live i{width:7px;height:7px;border-radius:50%;background:#fff}
+.cam-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(22,41,74,.8);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cam-info{padding:12px 14px 14px}
+.cam-info h3{margin:0;font-family:var(--serif);font-size:1.02rem;color:var(--sumi)}
+.cam-info h3 small{font-family:inherit;font-size:.8rem;font-weight:500;color:var(--muted);margin-left:4px}
+.cam-info p{margin:4px 0 8px;font-size:.88rem;color:var(--ink-2)}
+.cam-yt{font-size:.82rem;font-weight:700;color:var(--ai);text-decoration:none}

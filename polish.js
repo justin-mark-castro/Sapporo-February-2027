@@ -111,3 +111,26 @@
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
 })();
+
+/* live cameras: load the YouTube player only when tapped; show Sapporo time */
+(function () {
+  document.querySelectorAll(".cam-card .cam-view").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.parentNode.getAttribute("data-yt");
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&rel=0&playsinline=1";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = b.getAttribute("aria-label").replace("Play ", "");
+      b.innerHTML = "";
+      b.style.backgroundImage = "none";
+      b.appendChild(f);
+    }, { once: true });
+  });
+  var jst = document.getElementById("camJst");
+  function tick() {
+    if (!jst) return;
+    jst.textContent = new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", weekday: "short", hour: "numeric", minute: "2-digit", hour12: true }) + " JST";
+  }
+  tick(); setInterval(tick, 30000);
+})();

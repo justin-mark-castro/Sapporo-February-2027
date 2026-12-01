@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=49">
+<link rel="stylesheet" href="styles.css?v=50">
 </head>
 <body>
 
@@ -44,6 +44,7 @@
     <a href="#map"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Map</span></a>
     <a href="#expenses"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><span>Expenses</span></a>
     <a href="#forex"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg><span>Forex</span></a>
+    <a href="#live"><svg class="nav-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg><span>Live</span></a>
   </nav>
 </header>
 
@@ -322,6 +323,64 @@
   </div>
 </section>
 
+<!-- ================= LIVE CAMERAS ================= -->
+<section id="live" class="section section-washi">
+  <div class="wrap">
+    <header class="section-head">
+      <span class="kicker">ライブ · Live</span>
+      <h2>Live cameras around Sapporo</h2>
+      <p class="lede">Check the snow and crowds before you head out. Tap a camera to start the stream. Sapporo time right now: <b id="camJst">--</b>.</p>
+    </header>
+    <div class="cam-grid">
+      <article class="cam-card" data-yt="wRYonRnKsKw">
+        <button class="cam-view" type="button" aria-label="Play live camera: Susukino" style="background-image:url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault_live.jpg),url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault.jpg)">
+          <span class="cam-live"><i></i>LIVE</span>
+          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </button>
+        <div class="cam-info">
+          <h3>Susukino <small lang="ja">すすきの</small></h3>
+          <p>Nightlife district near Super Hotel Sapporo Susukino</p>
+          <a class="cam-yt" href="https://www.youtube.com/watch?v=wRYonRnKsKw" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        </div>
+      </article>
+      <article class="cam-card" data-yt="kfIQBC0hrII">
+        <button class="cam-view" type="button" aria-label="Play live camera: Odori Park" style="background-image:url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault_live.jpg),url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault.jpg)">
+          <span class="cam-live"><i></i>LIVE</span>
+          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </button>
+        <div class="cam-info">
+          <h3>Odori Park <small lang="ja">大通公園</small></h3>
+          <p>Central park and the Snow Festival venue</p>
+          <a class="cam-yt" href="https://www.youtube.com/watch?v=kfIQBC0hrII" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        </div>
+      </article>
+      <article class="cam-card" data-yt="0W-sxbJ-6AM">
+        <button class="cam-view" type="button" aria-label="Play live camera: Mt. Moiwa" style="background-image:url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault_live.jpg),url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault.jpg)">
+          <span class="cam-live"><i></i>LIVE</span>
+          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </button>
+        <div class="cam-info">
+          <h3>Mt. Moiwa <small lang="ja">藻岩山</small></h3>
+          <p>City and night views from the mountain</p>
+          <a class="cam-yt" href="https://www.youtube.com/watch?v=0W-sxbJ-6AM" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        </div>
+      </article>
+      <article class="cam-card" data-yt="TPIzbMwlrOI">
+        <button class="cam-view" type="button" aria-label="Play live camera: Tanukikoji 8-chome" style="background-image:url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault_live.jpg),url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault.jpg)">
+          <span class="cam-live"><i></i>LIVE</span>
+          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </button>
+        <div class="cam-info">
+          <h3>Tanukikoji 8-chome <small lang="ja">狸小路8丁目</small></h3>
+          <p>Covered shopping arcade, great for rainy or snowy days</p>
+          <a class="cam-yt" href="https://www.youtube.com/watch?v=TPIzbMwlrOI" target="_blank" rel="noopener">Open on YouTube ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="tiny muted">Streams are run by third parties on YouTube and may go offline or pause overnight or during maintenance.</p>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
@@ -335,9 +394,9 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js?v=18"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 <script src="extras.js?v=20"></script>
-<script src="polish.js?v=5"></script>
+<script src="polish.js?v=6"></script>
 <script src="digest.js?v=2"></script>
 <script src="music.js?v=2"></script>
 </body>
