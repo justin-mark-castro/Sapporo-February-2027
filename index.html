@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 </head>
 <body>
 
@@ -329,55 +329,60 @@
     <header class="section-head">
       <span class="kicker">ライブ · Live</span>
       <h2>Live cameras around Sapporo</h2>
-      <p class="lede">Check the snow and crowds before you head out. Tap a camera to start the stream. Sapporo time right now: <b id="camJst">--</b>.</p>
+      <p class="lede">Check the snow and crowds before you head out. Play all four at once, or tap a single screen.</p>
     </header>
-    <div class="cam-grid">
-      <article class="cam-card" data-yt="wRYonRnKsKw">
-        <button class="cam-view" type="button" aria-label="Play live camera: Susukino" style="background-image:url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault_live.jpg),url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault.jpg)">
-          <span class="cam-live"><i></i>LIVE</span>
-          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </button>
-        <div class="cam-info">
-          <h3>Susukino <small lang="ja">すすきの</small></h3>
-          <p>Nightlife district near Super Hotel Sapporo Susukino</p>
-          <a class="cam-yt" href="https://www.youtube.com/watch?v=wRYonRnKsKw" target="_blank" rel="noopener">Open on YouTube ↗</a>
-        </div>
-      </article>
-      <article class="cam-card" data-yt="kfIQBC0hrII">
-        <button class="cam-view" type="button" aria-label="Play live camera: Odori Park" style="background-image:url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault_live.jpg),url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault.jpg)">
-          <span class="cam-live"><i></i>LIVE</span>
-          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </button>
-        <div class="cam-info">
-          <h3>Odori Park <small lang="ja">大通公園</small></h3>
-          <p>Central park and the Snow Festival venue</p>
-          <a class="cam-yt" href="https://www.youtube.com/watch?v=kfIQBC0hrII" target="_blank" rel="noopener">Open on YouTube ↗</a>
-        </div>
-      </article>
-      <article class="cam-card" data-yt="0W-sxbJ-6AM">
-        <button class="cam-view" type="button" aria-label="Play live camera: Mt. Moiwa" style="background-image:url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault_live.jpg),url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault.jpg)">
-          <span class="cam-live"><i></i>LIVE</span>
-          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </button>
-        <div class="cam-info">
-          <h3>Mt. Moiwa <small lang="ja">藻岩山</small></h3>
-          <p>City and night views from the mountain</p>
-          <a class="cam-yt" href="https://www.youtube.com/watch?v=0W-sxbJ-6AM" target="_blank" rel="noopener">Open on YouTube ↗</a>
-        </div>
-      </article>
-      <article class="cam-card" data-yt="TPIzbMwlrOI">
-        <button class="cam-view" type="button" aria-label="Play live camera: Tanukikoji 8-chome" style="background-image:url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault_live.jpg),url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault.jpg)">
-          <span class="cam-live"><i></i>LIVE</span>
-          <span class="cam-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-        </button>
-        <div class="cam-info">
-          <h3>Tanukikoji 8-chome <small lang="ja">狸小路8丁目</small></h3>
-          <p>Covered shopping arcade, great for rainy or snowy days</p>
-          <a class="cam-yt" href="https://www.youtube.com/watch?v=TPIzbMwlrOI" target="_blank" rel="noopener">Open on YouTube ↗</a>
-        </div>
-      </article>
+    <div class="cctv">
+      <div class="cctv-bar">
+        <span class="cctv-title"><i></i>SAPPORO MONITOR · <b id="camJst">--</b></span>
+        <span class="cctv-ctrl">
+          <button type="button" id="camPlayAll">▶ Play all</button>
+          <button type="button" id="camStopAll">■ Stop all</button>
+        </span>
+      </div>
+      <div class="cctv-grid">
+        <figure class="cctv-tile" data-yt="wRYonRnKsKw">
+          <button class="cctv-view" type="button" aria-label="Play live camera: Susukino" style="background-image:url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault_live.jpg),url(https://i.ytimg.com/vi/wRYonRnKsKw/hqdefault.jpg)">
+            <span class="cctv-osd cctv-tl">CAM 01</span>
+            <span class="cctv-osd cctv-tr"><i></i>REC</span>
+            <span class="cctv-osd cctv-bl">SUSUKINO · <span lang="ja">すすきの</span></span>
+            <span class="cctv-osd cctv-br cctv-clock">--</span>
+            <span class="cctv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+          <a class="cctv-yt" href="https://www.youtube.com/watch?v=wRYonRnKsKw" target="_blank" rel="noopener" aria-label="Open Susukino on YouTube">YouTube ↗</a>
+        </figure>
+        <figure class="cctv-tile" data-yt="kfIQBC0hrII">
+          <button class="cctv-view" type="button" aria-label="Play live camera: Odori Park" style="background-image:url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault_live.jpg),url(https://i.ytimg.com/vi/kfIQBC0hrII/hqdefault.jpg)">
+            <span class="cctv-osd cctv-tl">CAM 02</span>
+            <span class="cctv-osd cctv-tr"><i></i>REC</span>
+            <span class="cctv-osd cctv-bl">ODORI PARK · <span lang="ja">大通公園</span></span>
+            <span class="cctv-osd cctv-br cctv-clock">--</span>
+            <span class="cctv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+          <a class="cctv-yt" href="https://www.youtube.com/watch?v=kfIQBC0hrII" target="_blank" rel="noopener" aria-label="Open Odori Park on YouTube">YouTube ↗</a>
+        </figure>
+        <figure class="cctv-tile" data-yt="0W-sxbJ-6AM">
+          <button class="cctv-view" type="button" aria-label="Play live camera: Mt. Moiwa" style="background-image:url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault_live.jpg),url(https://i.ytimg.com/vi/0W-sxbJ-6AM/hqdefault.jpg)">
+            <span class="cctv-osd cctv-tl">CAM 03</span>
+            <span class="cctv-osd cctv-tr"><i></i>REC</span>
+            <span class="cctv-osd cctv-bl">MT. MOIWA · <span lang="ja">藻岩山</span></span>
+            <span class="cctv-osd cctv-br cctv-clock">--</span>
+            <span class="cctv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+          <a class="cctv-yt" href="https://www.youtube.com/watch?v=0W-sxbJ-6AM" target="_blank" rel="noopener" aria-label="Open Mt. Moiwa on YouTube">YouTube ↗</a>
+        </figure>
+        <figure class="cctv-tile" data-yt="TPIzbMwlrOI">
+          <button class="cctv-view" type="button" aria-label="Play live camera: Tanukikoji 8-chome" style="background-image:url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault_live.jpg),url(https://i.ytimg.com/vi/TPIzbMwlrOI/hqdefault.jpg)">
+            <span class="cctv-osd cctv-tl">CAM 04</span>
+            <span class="cctv-osd cctv-tr"><i></i>REC</span>
+            <span class="cctv-osd cctv-bl">TANUKIKOJI 8-CHOME · <span lang="ja">狸小路8丁目</span></span>
+            <span class="cctv-osd cctv-br cctv-clock">--</span>
+            <span class="cctv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+          </button>
+          <a class="cctv-yt" href="https://www.youtube.com/watch?v=TPIzbMwlrOI" target="_blank" rel="noopener" aria-label="Open Tanukikoji 8-chome on YouTube">YouTube ↗</a>
+        </figure>
+      </div>
     </div>
-    <p class="tiny muted">Streams are run by third parties on YouTube and may go offline or pause overnight or during maintenance.</p>
+    <p class="tiny muted">Streams are run by third parties on YouTube and may go offline or pause overnight or during maintenance. All four start muted.</p>
   </div>
 </section>
 
@@ -396,7 +401,7 @@
 <script src="data.js?v=18"></script>
 <script src="app.js?v=40"></script>
 <script src="extras.js?v=20"></script>
-<script src="polish.js?v=6"></script>
+<script src="polish.js?v=7"></script>
 <script src="digest.js?v=2"></script>
 <script src="music.js?v=2"></script>
 </body>

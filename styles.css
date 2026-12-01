@@ -778,16 +778,37 @@ html{font-size:14px}
   .hero-sun{top:92px}
 }
 
-/* live cameras */
-.cam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.cam-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
-.cam-view{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:#16294a center/cover no-repeat;color:#fff}
-.cam-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cam-live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;background:var(--beni);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px}
-.cam-live i{width:7px;height:7px;border-radius:50%;background:#fff}
-.cam-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(22,41,74,.8);box-shadow:0 2px 12px rgba(0,0,0,.3)}
-.cam-info{padding:12px 14px 14px}
-.cam-info h3{margin:0;font-family:var(--serif);font-size:1.02rem;color:var(--sumi)}
-.cam-info h3 small{font-family:inherit;font-size:.8rem;font-weight:500;color:var(--muted);margin-left:4px}
-.cam-info p{margin:4px 0 8px;font-size:.88rem;color:var(--ink-2)}
-.cam-yt{font-size:.82rem;font-weight:700;color:var(--ai);text-decoration:none}
+/* live cameras: CCTV monitor wall */
+.cctv{background:#0b0e12;border:2px solid #2a2f38;border-radius:14px;padding:10px;box-shadow:var(--shadow),inset 0 0 0 1px #000;font-family:"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.cctv-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:2px 4px 10px;color:#9fe8b0}
+.cctv-title{font-size:.8rem;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px}
+.cctv-title i{width:8px;height:8px;border-radius:50%;background:#3ddc6a;box-shadow:0 0 8px #3ddc6a}
+.cctv-ctrl{display:flex;gap:6px}
+.cctv-ctrl button{font:inherit;font-size:.8rem;font-weight:700;color:#9fe8b0;background:#10161c;border:1px solid #2f4a38;border-radius:6px;padding:6px 12px;cursor:pointer}
+.cctv-ctrl button:hover{background:#17222a}
+.cctv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cctv-tile{position:relative;margin:0;background:#000;aspect-ratio:16/9;overflow:hidden;border:1px solid #1d232b}
+.cctv-view{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#10161c center/cover no-repeat;color:#fff;filter:saturate(.75) contrast(1.05)}
+.cctv-view::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.cctv-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:0}
+.cctv-tile.playing .cctv-view{filter:none}
+.cctv-tile.playing .cctv-view::before{display:none}
+.cctv-osd{position:absolute;z-index:2;pointer-events:none;color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-shadow:0 0 3px #000,0 1px 2px #000;line-height:1.2}
+.cctv-tl{left:8px;top:6px}
+.cctv-tr{right:8px;top:6px;display:inline-flex;align-items:center;gap:5px;color:#ff5a4a}
+.cctv-tr i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:cctvblink 1.2s steps(2,start) infinite}
+.cctv-bl{left:8px;bottom:6px;max-width:62%}
+.cctv-br{right:8px;bottom:6px}
+.cctv-play{position:absolute;z-index:2;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5)}
+.cctv-tile.playing .cctv-osd,.cctv-tile.playing .cctv-play{display:none}
+.cctv-yt{position:absolute;z-index:3;right:6px;top:26px;font-size:.8rem;font-weight:700;color:#fff;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:4px;text-decoration:none;opacity:0}
+.cctv-tile:hover .cctv-yt,.cctv-yt:focus{opacity:1}
+.cctv-tile.playing .cctv-yt{top:6px;opacity:.85}
+@keyframes cctvblink{to{visibility:hidden}}
+@media (max-width:560px){
+  .cctv{padding:6px}.cctv-grid{gap:4px}
+  .cctv-osd{font-size:.62rem;letter-spacing:0}.cctv-tl,.cctv-tr{top:4px}.cctv-bl,.cctv-br{bottom:4px}
+  .cctv-bl{max-width:68%}.cctv-play{width:34px;height:34px;margin:-17px 0 0 -17px}
+  .cctv-yt{opacity:1;top:20px;font-size:.62rem;padding:1px 5px}
+}
+@media (prefers-reduced-motion:reduce){.cctv-tr i{animation:none}}

@@ -112,25 +112,38 @@
   }
 })();
 
-/* live cameras: load the YouTube player only when tapped; show Sapporo time */
+/* live cameras: CCTV wall. Players load only on tap / Play all; clocks show Sapporo time */
 (function () {
-  document.querySelectorAll(".cam-card .cam-view").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var id = b.parentNode.getAttribute("data-yt");
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&mute=1&rel=0&playsinline=1";
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true;
-      f.title = b.getAttribute("aria-label").replace("Play ", "");
-      b.innerHTML = "";
-      b.style.backgroundImage = "none";
-      b.appendChild(f);
-    }, { once: true });
-  });
-  var jst = document.getElementById("camJst");
-  function tick() {
-    if (!jst) return;
-    jst.textContent = new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo", weekday: "short", hour: "numeric", minute: "2-digit", hour12: true }) + " JST";
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".cctv-tile"));
+  if (!tiles.length) return;
+  function play(t) {
+    if (t.classList.contains("playing")) return;
+    var b = t.querySelector(".cctv-view");
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + t.getAttribute("data-yt") + "?autoplay=1&mute=1&rel=0&playsinline=1&controls=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.title = b.getAttribute("aria-label").replace("Play ", "");
+    b.appendChild(f);
+    t.classList.add("playing");
   }
-  tick(); setInterval(tick, 30000);
+  function stop(t) {
+    var f = t.querySelector("iframe");
+    if (f) f.remove();
+    t.classList.remove("playing");
+  }
+  tiles.forEach(function (t) {
+    t.querySelector(".cctv-view").addEventListener("click", function () { play(t); });
+  });
+  document.getElementById("camPlayAll").addEventListener("click", function () { tiles.forEach(play); });
+  document.getElementById("camStopAll").addEventListener("click", function () { tiles.forEach(stop); });
+  function tick() {
+    var d = new Date();
+    var full = d.toLocaleString("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).replace(/-/g, "/");
+    var tm = d.toLocaleString("en-US", { timeZone: "Asia/Tokyo", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true });
+    document.querySelectorAll(".cctv-clock").forEach(function (e) { e.textContent = full + " " + tm; });
+    var j = document.getElementById("camJst");
+    if (j) j.textContent = tm + " JST";
+  }
+  tick(); setInterval(tick, 1000);
 })();
